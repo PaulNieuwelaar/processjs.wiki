@@ -97,3 +97,105 @@ function (params) {
             * Access formatted values using: ```params["OutputParam"].formattedValues["fieldname"]```. The value returned will be the String representation of the field (e.g. "Yes" for Boolean fields, and "$100.00" for Money fields).
       * **EntityCollection**: The value represents an array of ```Process.Entity``` objects. Access each entity using: ```params["OutputParam"][0]``` etc, and access individual properties of each entity using the values specified above.
 
+**errorCallback**
+* **Type: function**. A function to call if the action fails. This should include any code you wish to execute after the action fails, including any error handling. The function should take up to two parameters, with the first being the error message returned from the action, and the second being the plugin trace. This function can be declared inline as a dynamic function.
+```javascript
+function (error, trace) {
+    alert(error);
+
+    // Write the trace log to the dev console
+    if (window.console && console.error) {
+        console.error(error + "\n" + trace);
+    }
+}
+```
+
+**url**
+* **Type: String**. The CRM server base URL. Not required on forms or views. If not specified, it will default to ```Xrm.Page.context.getClientUrl()```. Must be specified where Xrm.Page is not available, e.g. from web resources.
+```javascript
+"http://server/org"
+```
+
+## Process.callWorkflow
+Use this method to execute a custom workflow (process) for a particular record. The workflow is called asynchronously, so any code you want executed after the workflow is called needs to be placed inside the successCallback or errorCallback functions. 
+```javascript
+Process.callWorkflow(workflowId, recordId, successCallback, errorCallback, url);
+```
+### Parameters
+**workflowId**
+* **Type: String**. The Guid of the workflow to call. You can find this in the URL when editing the workflow. Note: Workflow Guid's do not change between systems when deploying customizations. However, if you frown upon hardcoded Guids, you can retrieve the Guid in some other way (using a custom Action, for example).
+```javascript
+"ac03c16e-40b2-41c4-9831-4f651b77f394"
+```
+
+**recordId**
+* **Type: String**. The Guid of the record to run the workflow against. To run the workflow against the current record (i.e. from a form), you can use ```Xrm.Page.data.entity.getId()```.
+```javascript
+Xrm.Page.data.entity.getId()
+```
+
+**successCallback**
+* **Type: function**. A function to call if the workflow executes successfully. This should include any code you wish to execute after the workflow fires. Note that if the workflow is asynchronous, the successCallback may be called before the workflow actually executes. The successCallback function accepts no parameters, and can be declared inline as a dynamic function.
+```javascript
+function () {
+    alert("Successfully executed workflow.");
+}
+```
+
+**errorCallback**
+* **Type: function**. A function to call if the workflow fails to execute successfully. This should include any code you wish to execute if the workflow cannot be fired. Note that if the workflow is asynchronous, the errorCallback function will only be called if the workflow cannot be executed, e.g. if the workflow is deactivated. If there are errors in the workflow, the error callback will not be called unless the workflow is real-time (synchronous). The errorCallback function accepts no parameters, and can be declared inline as a dynamic function.
+function () {
+```javascript
+    alert("Error executing workflow.");
+}
+```
+
+**url**
+* **Type: String**. The CRM server base URL. Not required on forms or views. If not specified, it will default to ```Xrm.Page.context.getClientUrl()```. Must be specified where Xrm.Page is not available, e.g. from web resources.
+```javascript
+"http://server/org"
+```
+
+## Process.callDialog
+**Note**: This function has been deprecated, and will not be supported going forward (however the function will remain in the solution for the foreseeable future). Please use my other library [Alert.js](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation#alertshowdialogprocess) to display dialogs in a more supported way.
+
+Use this method to pop open a custom dialog (process) for a particular record. The dialog is opened in a nice looking CRM light-box where possible, or in a modal dialog when light-box is not available (e.g. from Outlook). Because the dialog is modal, you can also specify a custom callback function when the dialog is completed or cancelled.
+
+**Note**: Using CRM light-box is UNSUPPORTED, however where it is not supported (such as Outlook), a standard (supported) browser modal dialog is displayed instead. Modal dialogs are not supported in some browsers, so if the lightbox breaks in a future update, this function may only work in IE and Outlook until a patch is released.
+```javascript
+Process.callDialog(dialogId, entityName, recordId, callback, url);
+```
+![](https://user-images.githubusercontent.com/14048382/29440753-8812eee8-841b-11e7-8db6-de24744e43fe.png)
+
+### Parameters
+**dialogId**
+* **Type: String**. The Guid of the dialog to call. You can find this in the URL when editing the dialog. Note: Dialog Guid's do not change between systems when deploying customizations. However, if you frown upon hardcoded Guids, you can retrieve the Guid in some other way (using a custom Action, for example).
+```javascript
+"ac03c16e-40b2-41c4-9831-4f651b77f393"
+```
+
+**entityName**
+* **Type: String**. The schema name of the entity the dialog is being run for.
+```javascript
+"account"
+```
+
+**recordId**
+* **Type: String**. The Guid of the record to run the dialog against. To run the dialog against the current record (i.e. from a form), you can use ```Xrm.Page.data.entity.getId()```.
+```javascript
+Xrm.Page.data.entity.getId()
+```
+
+**callback**
+* **Type: function**. A function to call when the dialog is closed. This should include any code you wish to execute after the user is finished with the dialog, e.g. to refresh the form. Note that this function will fire whether the user completed the dialog, or closed it without completing it. The callback function accepts no parameters, and can be declared inline as a dynamic function.
+```javascript
+function () {
+    Xrm.Page.data.refresh(); 
+}
+```
+
+**url**
+* **Type: String**. The CRM server base URL. Not required on forms or views. If not specified, it will default to ```Xrm.Page.context.getClientUrl()```. Must be specified where Xrm.Page is not available, e.g. from web resources.
+```javascript
+"http://server/org"
+```
