@@ -63,7 +63,7 @@ Process.callAction(actionName, inputParams, successCallback, errorCallback, url)
          * **name (String)**: The name of the record, not required (e.g. "Frosty's Ice Cream Store")
       * **OptionSet**: Number representing the optionset value (e.g. 100000001)
       * **Money**: Number representing the value (e.g. 200.45)
-      * **Entity**: Object containing the entity definition. Use new ```Process.Entity(entityName, id, attributes)``` to create the correct structure.
+      * **Entity**: Object containing the entity definition. Use ```new Process.Entity(entityName, id, attributes)``` to create the correct structure.
          * **entityName (String)**: The schema name of the entity (e.g. "account")
          * **id (String)**: The Guid of the record, not required (e.g. "3aff757c-9b55-44c1-af0f-260dca5023eb")
          * **attributes (Object)**: The attributes for the record, not required. Each attribute should be set using the attribute schema name as the key, and the value should be an object containing the value and the type of the attribute. Use ```new Process.Attribute(value, type)``` to create the attribute value (e.g. ```entity.attributes["new_name"] = new Process.Attribute("Some name", Process.Type.String)```)
