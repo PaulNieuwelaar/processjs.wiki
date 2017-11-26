@@ -1,1 +1,1 @@
-Click on "Documentation" on the right --->
+Click on "[Documentation](Documentation)" on the right --->
